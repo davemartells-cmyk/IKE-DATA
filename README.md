@@ -20,3 +20,11 @@ The DCHL pack (`tools/dchl_pack.py`) has the same check: it stops (exit 2) if th
     r = await IKE.games(<lastGameSynced>, 30); r === 'NONE' ? 'nothing new' : IKE.save('dchl_games_<n>.json', r)
     await IKE.snapshot(); IKE.save('dchl_snap_day<NNN>.json', IKE.chunkAll())
     python3 -I tools/ike_ingest.py DCHL <IKE_DCHL_Season.json> <empty out> --games dchl_games_<n>.json --snap dchl_snap_day<NNN>.json
+
+## DCHL playoffs
+
+- `DCHL/` is the final 2026 regular season (Day 129, game 1224), frozen. The current DCHL app reads it.
+- `DCHL_Playoffs/` holds the playoffs (game numbers start again at 1), built the same way from `E:\IKE\Data\DCHL_Playoffs`:
+  `node tools/dchl_lead.js tools/dchl_engine.html <DCHL_Playoffs copy> lead.json` then
+  `python3 -I tools/dchl_pack.py <DCHL_Playoffs copy> lead.json DCHL_Playoffs`. Its season index carries `"phase":"Playoffs"`.
+  No app reads it yet; a future Regular Season / Playoffs toggle will.
