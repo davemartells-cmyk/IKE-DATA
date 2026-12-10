@@ -23,8 +23,8 @@ The DCHL pack (`tools/dchl_pack.py`) has the same check: it stops (exit 2) if th
 
 ## DCHL playoffs
 
-- `DCHL/` is the final 2026 regular season (Day 129, game 1224), frozen. The current DCHL app reads it.
-- `DCHL_Playoffs/` holds the playoffs (game numbers start again at 1), built the same way from `E:\IKE\Data\DCHL_Playoffs`:
+- `DCHL/` is what the current DCHL app reads. Since 2026-12-10 it carries the playoffs (the current games; game numbers start again at 1, season index has `"phase":"Playoffs"`). The nightly pull builds the playoff pack into `DCHL_Playoffs/` and copies it into `DCHL/`.
+- `DCHL_Playoffs/` holds the same playoff pack, built from `E:\IKE\Data\DCHL_Playoffs`:
   `node tools/dchl_lead.js tools/dchl_engine.html <DCHL_Playoffs copy> lead.json` then
-  `python3 -I tools/dchl_pack.py <DCHL_Playoffs copy> lead.json DCHL_Playoffs`. Its season index carries `"phase":"Playoffs"`.
-  No app reads it yet; a future Regular Season / Playoffs toggle will.
+  `python3 -I tools/dchl_pack.py <DCHL_Playoffs copy> lead.json DCHL_Playoffs`, then copy `DCHL_Playoffs/*` into `DCHL/`.
+- `DCHL_RegularSeason/` is the final 2026 regular season (Day 129, game 1224), frozen, for a future Regular Season / Playoffs toggle.
